@@ -1,0 +1,212 @@
+ :root {
+  --ink: #090d18; --ink2: #101829; --panel: #121c2b; --gold: #b99a62;
+  --pale: #e5d8bd; --muted: #a69b87; --line: rgba(185,154,98,.28);
+  --serif: "Noto Serif JP", serif; --display: "Cinzel", serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { margin: 0; background: var(--ink); color: var(--pale); font-family: var(--serif); line-height: 1.9; overflow-x: hidden; }
+::selection { background: #9b7845; color: #fff; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+#embers { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; opacity: .58; }
+.grain { position: fixed; inset: 0; pointer-events: none; z-index: 4; opacity: .055; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"); }
+.site-header { height: 76px; padding: 0 6vw; display: flex; justify-content: space-between; align-items: center; position: absolute; top: 0; left: 0; right: 0; z-index: 10; border-bottom: 1px solid rgba(185,154,98,.13); background: linear-gradient(#090d18c9, transparent); }
+.brand, .footer-brand { font: 500 13px var(--display); letter-spacing: .22em; color: var(--gold); }
+.brand-mark { font-size: 19px; margin-right: 9px; }
+.navigation { display: flex; gap: clamp(16px, 3vw, 42px); }
+.navigation a { font: 11px var(--display); letter-spacing: .13em; color: #c9bda8; transition: color .3s; }
+.navigation a:hover { color: #fff0c8; }
+.menu-toggle { display: none; background: none; border: 0; }
+.hero { min-height: 780px; height: 100svh; max-height: 1050px; position: relative; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 46%, #26334a 0%, #131d2e 31%, #090d18 72%); }
+.hero::before, .hero::after { content: ""; position: absolute; bottom: -5%; width: 28%; height: 78%; border: 1px solid rgba(185,154,98,.14); border-bottom: 0; border-radius: 50% 50% 0 0; box-shadow: 0 0 0 18px rgba(185,154,98,.018), 0 0 0 38px rgba(185,154,98,.014); }
+.hero::before { left: 5%; } .hero::after { right: 5%; }
+.hero-arches { position: absolute; inset: 12% 25% 0; border: 1px solid rgba(185,154,98,.13); border-bottom: 0; border-radius: 48% 48% 0 0; box-shadow: 0 0 0 14px rgba(185,154,98,.025), 0 0 0 28px rgba(185,154,98,.018), inset 0 0 90px #070b14; }
+.hero-content { position: relative; z-index: 2; text-align: center; padding: 100px 20px 70px; animation: reveal 1.5s both; }
+.eyebrow { color: var(--gold); font: 10px var(--display); letter-spacing: .25em; }
+.hero .eyebrow span { display: inline-block; width: 27px; height: 1px; background: var(--gold); vertical-align: middle; margin: 0 12px; }
+.sigil { width: 112px; height: 112px; margin: 34px auto 20px; border: 1px solid rgba(185,154,98,.55); border-radius: 50%; display: grid; place-items: center; color: #d5b779; font-size: 38px; position: relative; text-shadow: 0 0 22px #c6a15d; }
+.sigil::before, .sigil::after { content: ""; position: absolute; inset: 9px; border: 1px solid rgba(185,154,98,.3); transform: rotate(45deg); }
+.sigil::after { transform: rotate(0deg); border-radius: 50%; inset: -8px; border-style: dashed; animation: spin 45s linear infinite; }
+.hero-pretitle { color: #a99a7e; font: 10px var(--display); letter-spacing: .35em; }
+h1 { font-size: clamp(42px, 7vw, 76px); font-weight: 500; letter-spacing: .22em; margin: 8px 0 14px; text-indent: .22em; text-shadow: 0 5px 30px #000; }
+.hero-subtitle { font-size: clamp(14px, 2vw, 18px); letter-spacing: .24em; color: #d7c8a9; }
+.hero-description { font-size: 12px; line-height: 2.4; color: #a8a9ad; margin: 32px 0 34px; letter-spacing: .1em; }
+.enter-link { display: inline-flex; align-items: center; gap: 22px; padding: 12px 24px; border: 1px solid var(--line); color: #d9c69f; font-size: 12px; letter-spacing: .18em; transition: .35s; }
+.enter-link:hover { background: #b99a621c; border-color: var(--gold); box-shadow: 0 0 25px #b99a6225; }
+.enter-link b { font-size: 17px; font-weight: 400; }
+.hero-side-note { position: absolute; right: 3vw; top: 50%; writing-mode: vertical-rl; color: #827d73; font: 9px var(--display); letter-spacing: .2em; }
+.hero-side-note span { color: var(--gold); padding: 8px 0; }
+.hero-bottom { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; flex-direction: column; gap: 10px; color: #898477; font: 9px var(--display); letter-spacing: .2em; }
+.hero-bottom i { width: 1px; height: 34px; background: linear-gradient(var(--gold), transparent); }
+.hero-orbit { position: absolute; border: 1px solid rgba(185,154,98,.07); border-radius: 50%; width: 650px; height: 650px; }
+.orbit-one { transform: scaleY(.35) rotate(-25deg); } .orbit-two { transform: scaleY(.35) rotate(35deg); }
+.section-wrap { padding: 125px max(7vw, 24px); position: relative; }
+.section-kicker { color: var(--gold); font: 10px var(--display); letter-spacing: .23em; border-bottom: 1px solid var(--line); padding-bottom: 17px; }
+.intro { background: linear-gradient(180deg, #0c1320, #0b111d); }
+.intro-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 10%; padding: 80px 5% 20px; }
+.ornament { color: var(--gold); letter-spacing: .45em; font-size: 13px; }
+.section-heading h2, .center-heading h2, .news h2, .world h2, .contact h2 { font-size: clamp(25px, 3vw, 36px); font-weight: 500; letter-spacing: .16em; margin: 10px 0; }
+.english-title { font: 10px var(--display); color: var(--gold); letter-spacing: .25em; }
+.intro-copy { color: #b9b5ad; font-size: 13px; line-height: 2.5; max-width: 610px; }
+.intro-copy p { margin: 0 0 19px; }
+.dropcap:first-letter { float: left; font-size: 48px; line-height: 1; padding: 8px 10px 0 0; color: var(--gold); }
+.signature { text-align: right; font: italic 18px var(--display); color: var(--gold); margin-top: 35px !important; }
+.edit-note, .placeholder-note { color: #817b70; font-size: 10px; }
+.works { background: radial-gradient(ellipse at 50% 20%, #182337, #0a101c 65%); }
+.center-heading { text-align: center; padding: 55px 0 60px; }
+.section-lead { color: #a7a19a; font-size: 12px; margin-top: 24px; letter-spacing: .08em; }
+.book-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 4vw, 55px); max-width: 1050px; margin: 0 auto; }
+.book-card { min-width: 0; transition: transform .4s; outline: none; }
+.book-card:hover, .book-card:focus-within { transform: translateY(-8px); }
+.book-art { height: 340px; max-width: 260px; margin: auto; position: relative; overflow: hidden; border: 1px solid #9e8351; box-shadow: 9px 12px 24px #0008, inset 0 0 35px #0008; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.book-art::before { content: ""; position: absolute; inset: 9px; border: 1px solid #c5a66b77; }
+.book-art::after { content: "✧"; position: absolute; bottom: 23px; color: #d0b47c; font-size: 17px; }
+.art-one { background: radial-gradient(circle at 50% 38%, #5a5260, #202b40 40%, #111723 80%); }
+.art-two { background: radial-gradient(ellipse at 50% 45%, #41544d, #1c302f 45%, #101b24 85%); }
+.art-three { background: radial-gradient(ellipse at 50% 38%, #635343, #2c2934 47%, #111723 85%); }
+.book-number { position: absolute; top: 24px; font: 9px var(--display); color: #d5bc87; letter-spacing: .3em; }
+.moon { position: absolute; top: 65px; width: 88px; height: 88px; border-radius: 50%; background: #d6c7a5; box-shadow: 0 0 40px #d8c59a88; }
+.moon::after { content: ""; position: absolute; width: 84px; height: 84px; border-radius: 50%; background: #313044; left: 22px; top: -10px; }
+.mountain { position: absolute; bottom: 68px; width: 110%; height: 100px; background: #101a26; clip-path: polygon(0 100%, 30% 20%, 43% 58%, 65% 0, 100% 100%); }
+.cover-title { position: absolute; bottom: 112px; z-index: 1; font-size: 20px; letter-spacing: .18em; color: #f0dfba; writing-mode: vertical-rl; text-shadow: 0 2px 8px #000; }
+.cover-sub { position: absolute; bottom: 47px; font: 7px var(--display); color: #c1a875; letter-spacing: .15em; }
+.glass-tree { font-size: 125px; color: #9db7a3; text-shadow: 0 0 25px #b9e2c466; transform: translateY(-8px); }
+.observatory { font-size: 110px; color: #d2b987; text-shadow: 0 0 30px #d2b98788; transform: translateY(-5px); }
+.book-info { max-width: 260px; margin: 25px auto 0; }
+.book-status { color: var(--gold); font: 8px var(--display); letter-spacing: .16em; }
+.book-info h3 { font-size: 17px; font-weight: 500; letter-spacing: .12em; margin: 8px 0; }
+.book-info p { color: #a9a49a; font-size: 11px; min-height: 48px; }
+.text-link, .under-link { background: none; border: 0; border-bottom: 1px solid var(--line); color: #d4bd8b; padding: 7px 0; font-size: 11px; letter-spacing: .1em; cursor: pointer; }
+.text-link span { margin-left: 12px; }
+.text-link:hover, .under-link:hover { color: white; border-color: var(--gold); }
+.placeholder-note { text-align: center; margin-top: 55px; }
+.world { background: #0c1421; }
+.world-panel { min-height: 390px; margin: 65px auto 0; max-width: 1050px; border: 1px solid var(--line); background: linear-gradient(110deg, #182337dd, #101a29ee), radial-gradient(circle at 80% 50%, #45516a, transparent 40%); padding: 65px 8%; display: grid; grid-template-columns: 1fr 130px; align-items: center; position: relative; overflow: hidden; }
+.world-panel::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(185,154,98,.12); pointer-events: none; }
+.world-symbol { grid-column: 1 / -1; font-size: 34px; color: var(--gold); }
+.world-text { max-width: 580px; z-index: 1; }
+.world-text p:not(.eyebrow) { color: #b5b1a8; font-size: 12px; line-height: 2.3; }
+.world-text h2 { font-size: clamp(23px, 3vw, 32px); }
+.under-link { display: inline-block; margin-top: 15px; }
+.under-link span { padding-left: 12px; }
+.rune-wheel { width: 125px; height: 125px; border: 1px solid #a88d5a88; border-radius: 50%; position: relative; display: grid; place-items: center; color: #d1b77e; font-size: 28px; animation: spin 55s linear infinite; }
+.rune-wheel::before, .rune-wheel::after { content: ""; position: absolute; inset: 12px; border: 1px dashed #a88d5a77; transform: rotate(45deg); }
+.rune-wheel::after { transform: rotate(0); }
+.rune-wheel span { position: absolute; font-size: 14px; }
+.rune-wheel span:nth-child(1) { top: -8px; } .rune-wheel span:nth-child(2) { right: 5px; top: 25px; } .rune-wheel span:nth-child(3) { bottom: -8px; } .rune-wheel span:nth-child(4) { left: 5px; bottom: 25px; } .rune-wheel span:nth-child(5) { left: -7px; top: 12px; } .rune-wheel span:nth-child(6) { right: -7px; bottom: 12px; }
+.news { background: linear-gradient(#0b111d, #101827); }
+.news-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 10%; padding: 70px 5% 10px; }
+.news-list article { padding: 18px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 110px 75px 1fr; gap: 12px; align-items: baseline; }
+.news-list time { color: #968c79; font: 9px var(--display); letter-spacing: .1em; }
+.news-tag { color: var(--gold); font: 8px var(--display); border: 1px solid var(--line); padding: 3px 7px; text-align: center; }
+.news-list p { color: #bcb6aa; font-size: 11px; margin: 0; }
+.contact { background: radial-gradient(ellipse at 50% 40%, #1c2a3d, #090d18 70%); }
+.contact-inner { text-align: center; max-width: 650px; margin: 0 auto; padding: 70px 15px 20px; }
+.small-sigil { width: 65px; height: 65px; font-size: 24px; margin: 0 auto 30px; }
+.contact-inner > p:not(.eyebrow):not(.edit-note) { color: #b5b0a7; font-size: 12px; }
+.contact-button { display: inline-block; margin: 25px 0 15px; border: 1px solid var(--gold); padding: 12px 34px; color: #e3cfaa; letter-spacing: .16em; font-size: 12px; transition: .3s; }
+.contact-button:hover { background: #b99a6220; box-shadow: 0 0 25px #b99a6233; }
+.contact-button span { margin-left: 15px; }
+.site-footer { text-align: center; padding: 45px 20px 35px; border-top: 1px solid var(--line); position: relative; background: #080c14; }
+.site-footer p { color: #837d71; font: 8px var(--display); letter-spacing: .2em; margin: 15px 0; }
+.site-footer small { color: #6f6a61; font: 8px var(--display); letter-spacing: .12em; }
+.back-top { position: absolute; right: 6vw; top: 50%; transform: translateY(-50%); border: 1px solid var(--line); width: 36px; height: 36px; display: grid; place-items: center; color: var(--gold); }
+.book-dialog { width: min(520px, calc(100% - 32px)); padding: 55px 45px; background: #111b2a; color: var(--pale); border: 1px solid var(--gold); text-align: center; box-shadow: 0 20px 100px #000b; }
+.book-dialog::backdrop { background: #03060dcc; backdrop-filter: blur(5px); }
+.dialog-close { position: absolute; right: 15px; top: 10px; color: var(--gold); background: none; border: 0; font-size: 27px; cursor: pointer; }
+.dialog-sigil { color: var(--gold); font-size: 36px; margin: 22px; }
+.book-dialog h2 { font-size: 22px; font-weight: 500; letter-spacing: .12em; }
+.book-dialog > p:not(.eyebrow):not(.dialog-foot) { color: #bdb6a9; font-size: 13px; line-height: 2.3; }
+.dialog-foot { color: var(--gold); font: 8px var(--display); letter-spacing: .2em; margin-top: 35px; }
+.reveal-on-scroll { opacity: 0; transform: translateY(24px); transition: opacity .9s, transform .9s; }
+.reveal-on-scroll.visible { opacity: 1; transform: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes reveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) {
+  .site-header { height: 65px; padding: 0 22px; }
+  .menu-toggle { display: flex; flex-direction: column; gap: 6px; padding: 10px; z-index: 12; }
+  .menu-toggle span { display: block; width: 23px; height: 1px; background: var(--gold); transition: .3s; }
+  .navigation { display: none; position: absolute; top: 64px; left: 0; right: 0; background: #0b1220f5; padding: 25px; flex-direction: column; gap: 20px; border-bottom: 1px solid var(--line); }
+  .navigation.open { display: flex; }
+  .navigation a { text-align: center; }
+  .hero { min-height: 700px; }
+  .hero-arches { inset: 17% 10% 0; }
+  .hero::before { left: -18%; width: 40%; } .hero::after { right: -18%; width: 40%; }
+  .hero-side-note { display: none; }
+  .section-wrap { padding: 85px 24px; }
+  .intro-grid, .news-layout { grid-template-columns: 1fr; gap: 35px; padding: 48px 0 0; }
+  .book-grid { grid-template-columns: 1fr; gap: 55px; }
+  .book-art { height: 370px; width: min(280px, 85vw); }
+  .book-info { text-align: center; }
+  .world-panel { grid-template-columns: 1fr; padding: 45px 30px; gap: 25px; }
+  .rune-wheel { margin: 15px auto 0; }
+  .news-list article { grid-template-columns: 90px 65px 1fr; gap: 7px; }
+  .news-list p { line-height: 1.8; }
+  .back-top { position: static; transform: none; margin: 20px auto 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+
+/* 特別作品の書架：星光と禁忌 */
+.featured-works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 64px); max-width: 1050px; margin: 0 auto; }
+.featured-book { position: relative; padding: 16px; border: 1px solid var(--line); background: #0c1421; overflow: hidden; transition: transform .45s, box-shadow .45s; }
+.featured-book:hover { transform: translateY(-8px); }
+.featured-art { height: 330px; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; isolation: isolate; }
+.featured-art::before { content: ""; position: absolute; inset: 12px; border: 1px solid currentColor; opacity: .38; z-index: -1; }
+.featured-index, .featured-caption { position: absolute; font: 8px var(--display); letter-spacing: .24em; }
+.featured-index { top: 27px; }
+.featured-caption { bottom: 28px; }
+.featured-kanji { font-size: clamp(90px, 13vw, 145px); line-height: 1; font-weight: 400; position: relative; z-index: 1; }
+.featured-title { margin-top: 15px; font-size: 20px; letter-spacing: .2em; position: relative; z-index: 1; }
+.featured-copy { padding: 25px 18px 20px; }
+.featured-copy h3 { font-size: 19px; font-weight: 500; letter-spacing: .15em; margin: 8px 0 12px; }
+.featured-copy p { color: #aaa69e; font-size: 12px; line-height: 2.2; min-height: 56px; }
+.work-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 25px; margin-top: 14px; padding: 11px 15px; font-size: 11px; letter-spacing: .1em; transition: .3s; }
+.work-link b { font-size: 16px; font-weight: 400; }
+
+/* 星光の書架：柔らかな星屑と光輪 */
+.starlit-book { border-color: rgba(202,180,129,.45); background: linear-gradient(150deg, #17263a, #0b1423 70%); box-shadow: 0 12px 40px #0005; }
+.starlit-book:hover { box-shadow: 0 12px 45px #c9a85b24, 0 0 28px #c9a85b18; }
+.starlit-book .featured-art { color: #e7d5a9; background: radial-gradient(ellipse at 50% 44%, #52617b 0%, #26364e 32%, #111c2d 75%); }
+.starlit-book .featured-art::after { content: ""; position: absolute; width: 190px; height: 190px; border: 1px solid #e5d4a766; border-radius: 50%; box-shadow: 0 0 30px #e5d4a722, inset 0 0 25px #e5d4a722; animation: starPulse 4s ease-in-out infinite; }
+.star-crown { position: absolute; top: 68px; color: #fff1c5; font-size: 45px; text-shadow: 0 0 12px #fff0b9, 0 0 35px #d9bb70; animation: starTwinkle 2.8s ease-in-out infinite; }
+.starfield { position: absolute; inset: 0; background-image: radial-gradient(2px 2px at 15% 22%, #fff7d8 50%, transparent 70%), radial-gradient(1px 1px at 75% 18%, #fff 50%, transparent 70%), radial-gradient(2px 2px at 82% 72%, #f5dfa8 50%, transparent 70%), radial-gradient(1px 1px at 28% 78%, #fff 50%, transparent 70%), radial-gradient(1px 1px at 55% 12%, #fff2c6 50%, transparent 70%), radial-gradient(2px 2px at 42% 65%, #fff 50%, transparent 70%); background-size: 170px 160px; animation: starDrift 18s linear infinite; opacity: .8; }
+.starlit-book .work-link { color: #ead7a8; border: 1px solid #c6a96b88; }
+.starlit-book .work-link:hover { background: #d7bb7522; box-shadow: 0 0 22px #d7bb7533; }
+
+/* 禁忌の書架：赤黒い呪紋と脈打つ魔法陣 */
+.cursed-book { border-color: rgba(139,47,66,.62); background: linear-gradient(150deg, #21121e, #0d101b 72%); box-shadow: 0 12px 40px #0007; }
+.cursed-book:hover { box-shadow: 0 12px 45px #9e203b30, 0 0 30px #a51f3a20; }
+.cursed-book .featured-art { color: #d7a1a7; background: radial-gradient(ellipse at 50% 48%, #572638 0%, #2a1728 40%, #100f1a 78%); }
+.cursed-book .featured-art::before { border-color: #c45b70; }
+.cursed-book .featured-kanji { color: #e4b4b7; text-shadow: 0 0 12px #c02d4d, 0 0 38px #9c1738, 0 0 70px #8a102e; }
+.cursed-book .featured-title { color: #e3b9b8; text-shadow: 0 0 16px #bd3451aa; }
+.cursed-book .featured-index, .cursed-book .featured-caption { color: #c77b85; }
+.curse-ring { position: absolute; width: 190px; height: 190px; border: 1px solid #d05b6c99; border-radius: 50%; box-shadow: 0 0 25px #b321432e, inset 0 0 30px #b3214326; animation: curseRotate 24s linear infinite; }
+.curse-ring::before, .curse-ring::after, .curse-ring i { content: ""; position: absolute; inset: 15px; border: 1px dashed #d05b6c99; transform: rotate(45deg); }
+.curse-ring::after { transform: rotate(0deg); inset: 30px; border-style: solid; }
+.curse-ring i { inset: -9px; transform: rotate(22deg); border-color: #9e3d58; }
+.curse-ring b { position: absolute; inset: 0; display: grid; place-items: center; color: #f0a0aa; font-size: 28px; text-shadow: 0 0 16px #e02c52; font-weight: 400; }
+.cursed-book .work-link { color: #e0a3aa; border: 1px solid #a9405b99; }
+.cursed-book .work-link:hover { background: #a51d3b2b; box-shadow: 0 0 25px #b11f423b; }
+@keyframes starPulse { 0%,100% { transform: scale(.94); opacity: .55; } 50% { transform: scale(1.06); opacity: 1; } }
+@keyframes starTwinkle { 0%,100% { opacity: .65; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.12); } }
+@keyframes starDrift { from { transform: translateY(0); } to { transform: translateY(-35px); } }
+@keyframes curseRotate { to { transform: rotate(360deg); } }
+@media (max-width: 760px) {
+  .featured-works { grid-template-columns: 1fr; gap: 30px; max-width: 430px; }
+  .featured-art { height: 300px; }
+  .featured-copy { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .starfield, .star-crown, .starlit-book .featured-art::after, .curse-ring { animation: none !important; }
+}
+
+/* 『フォーチュン・クロニクル』公式表紙画像 */
+.fortune-art { min-height: 330px; background: #101321; }
+.fortune-art .fortune-cover { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+.fortune-art::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(10,8,20,.08), transparent 45%, rgba(10,8,20,.22)); }
+.fortune-art .curse-ring { opacity: .35; }
